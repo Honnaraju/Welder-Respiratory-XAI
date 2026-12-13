@@ -1,0 +1,30 @@
+# Configuration for the welder respiratory-risk analysis.
+# Open the Excel file once and set `target` (and, if needed, `positive_label`) to match its column names:
+#     python scripts/inspect_data.py --config configs/default.yaml
+
+data:
+  path: data/Dataset_of_Welder_health_Survey_Bangladesh.xlsx
+  sheet: 0
+  target: null              # REQUIRED: name of the outcome column, e.g. "Respiratory problem"
+  positive_label: null      # value meaning "has the problem", e.g. "Yes" (null: 1 / True / "yes")
+  # Instead of a single target column, the outcome can be "any of these symptoms present":
+  target_any_of: []         # e.g. ["Cough", "Shortness of breath", "Wheezing"]
+  drop: []                  # ID / free-text columns, e.g. ["Serial no", "Name"]
+  leakage: []               # columns that are consequences of the outcome (other symptoms, diagnoses) - excluded
+  max_missing: 0.40         # drop columns with more than 40 % missing values
+  categorical_max_levels: 10  # numeric columns with <= this many distinct values are treated as categorical
+
+cv:
+  test_size: 0.20
+  folds: 5
+  repeats: 5
+  seed: 42
+
+models: [logistic_regression, random_forest, gradient_boosting, svm, knn, xgboost]   # xgboost used if installed
+
+explain:
+  model: best               # "best" (highest CV ROC-AUC) or a model name
+  shap_max_samples: 500
+  top_features: 15
+
+output_dir: results

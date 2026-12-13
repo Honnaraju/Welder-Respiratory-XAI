@@ -1,0 +1,15 @@
+# Test configuration for the SYNTHETIC data (scripts/make_synthetic_data.py) - not for the paper.
+data:
+  path: data/synthetic_welders.xlsx
+  sheet: 0
+  target: Respiratory problem
+  positive_label: "Yes"
+  target_any_of: []
+  drop: [Serial No]
+  leakage: [Persistent cough]
+  max_missing: 0.40
+  categorical_max_levels: 10
+cv: {test_size: 0.20, folds: 5, repeats: 2, seed: 42}
+models: [logistic_regression, random_forest, gradient_boosting, svm, knn, xgboost]
+explain: {model: best, shap_max_samples: 200, top_features: 12}
+output_dir: results_synthetic

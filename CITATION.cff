@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Explainable Machine Learning for Respiratory Health Risk Assessment among Welders"
+authors:
+  - family-names: "B"
+    given-names: "Honnaraju"
+    affiliation: "Nitte Meenakshi Institute of Technology, Bengaluru"
+    orcid: "https://orcid.org/0009-0005-8108-3745"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/Honnaraju/welder-respiratory-xai"
